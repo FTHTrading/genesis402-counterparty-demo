@@ -1,0 +1,18 @@
+{
+  "name": "genesis402-counterparty-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Run a real Genesis402 Counterparty Report call on twin.unykorn.org over x402 (dry-run by default).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dry-run": "node demo.mjs --dry-run",
+    "live": "node demo.mjs --live"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "viem": "^2.58.10"
+  },
+  "license": "MIT"
+}

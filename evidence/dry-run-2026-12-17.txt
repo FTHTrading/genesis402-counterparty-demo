@@ -1,0 +1,26 @@
+Genesis402 counterparty demo  (DRY RUN: no payment)
+endpoint : POST https://twin.unykorn.org/report/counterparty
+target   : Coinbase Global, Inc.
+rail     : healthy=true origin=up payable=380/380 checked_at=2026-12-17T05:10:01.943Z
+HTTP 402 Payment Required
+x402     : version 2, 5 payment lanes
+  - exact eip155:8453: 0.25 -> 0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB
+  - exact eip155:137: 0.25 -> 0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB
+  - exact solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp: 0.25 -> 52EqTZigRAnBphuYAuREjQJx5H5ryyc1RETpDR2dZFQp
+  - incentiv-eoa-tx eip155:24101: 0.25 -> 0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3
+  - incentiv-userop eip155:24101: 0.25 -> 0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3
+
+quote    : $0.25 USDC on Base (eip155:8453), asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (native USDC)
+payTo    : 0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB
+seller   : Genesis402 Geo and Records (ERC-8004 agent #1208853, specialist geo-records, collector #95721)
+
+challenge checks:
+  [PASS] HTTP 402 Payment Required
+  [PASS] x402 version 2
+  [PASS] Base exact lane present
+  [PASS] asset is Base USDC
+  [PASS] price $0.25 within MAX_USD $0.25
+  [PASS] payTo is an EVM address
+
+DRY RUN PASSED: live 402 challenge verified. Nothing was signed or paid.
+To run the paid call: BUYER_PRIVATE_KEY=0x... node demo.mjs --live "<company>"
